@@ -23,17 +23,22 @@ public:
 };
 
 class Service : public std::enable_shared_from_this<Service> {
-public:
     Service() {}
-    
+
+public:
+    static auto create() {
+        return std::shared_ptr<Service> { new Service() };
+    }
+
     // will cause double delete
     void start_bad() {
-        auto self = std::make_shared<Service>();
+        auto self = std::shared_ptr<Service> (this);
     }
 
     // safe
     void start() {
         auto self = shared_from_this();
+        std::cout << "  Service::start()\n";
     }
 };
 
@@ -114,7 +119,16 @@ void exercise_3() {
     obj.reset();
     auto wobj2 = w1.lock();
     std::cout << std::format("wobj nil?: {}\n", wobj2 == nullptr);
+}
 
+// Exercise 4
+void exercise_4() {
+    auto srv = Service::create();
+    // this would crash...
+    // srv->start_bad();
+
+    // this one won't
+    srv->start();
 }
 
 int main() {
@@ -124,5 +138,8 @@ int main() {
     exercise_2();
     std::cout << "\n=== exercise 3 ===\n";
     exercise_3();
+    std::cout << "\n=== exercise 4 ===\n";
+    exercise_4();
+
     return 0;
 }
