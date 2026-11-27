@@ -1,0 +1,18 @@
+{
+  "id": "bits/09_pack_frame",
+  "topic": "bits",
+  "title": "Pack and unpack a frame",
+  "difficulty": "medium",
+  "order": 9,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "masks",
+    "protocols"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#13-the-five-idioms",
+    "docs/bits.md#114-packing-several-fields-into-one-word"
+  ]
+}

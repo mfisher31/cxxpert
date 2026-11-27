@@ -12,6 +12,7 @@ class Object {
         static int object_id = 0;
         return ++object_id;
     }
+
 public:
     Object() {
         id = next_object_id();
@@ -109,16 +110,16 @@ void exercise_2() {
 void exercise_3() {
     auto obj = std::make_shared<Object>();
     std::weak_ptr w1 { obj };
-    std::cout << std::format("w1 expired: {}\n", w1.expired());
-    std::cout << std::format("obj use: {}\n", obj.use_count());
+    std::cout << std::format ("w1 expired: {}\n", w1.expired());
+    std::cout << std::format ("obj use: {}\n", obj.use_count());
     {
         auto wobj = w1.lock();
-        std::cout << std::format("obj use (locked): {}\n", obj.use_count());
+        std::cout << std::format ("obj use (locked): {}\n", obj.use_count());
     }
 
     obj.reset();
     auto wobj2 = w1.lock();
-    std::cout << std::format("wobj nil?: {}\n", wobj2 == nullptr);
+    std::cout << std::format ("wobj nil?: {}\n", wobj2 == nullptr);
 }
 
 // Exercise 4

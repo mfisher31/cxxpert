@@ -1,0 +1,19 @@
+{
+  "id": "bits/05_gpio_bsrr",
+  "topic": "bits",
+  "title": "GPIO bit set/reset register",
+  "difficulty": "medium",
+  "order": 5,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "registers",
+    "gpio",
+    "atomic"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#18-read-modify-write-and-atomic-setreset-registers",
+    "docs/gpio.md#16-bsrr-atomic-set-and-reset"
+  ]
+}

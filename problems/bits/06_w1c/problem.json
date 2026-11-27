@@ -1,0 +1,17 @@
+{
+  "id": "bits/06_w1c",
+  "topic": "bits",
+  "title": "Write-1-to-clear status flags",
+  "difficulty": "easy",
+  "order": 6,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "registers",
+    "uart"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#18-read-modify-write-and-atomic-setreset-registers"
+  ]
+}

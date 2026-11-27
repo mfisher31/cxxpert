@@ -1,0 +1,7 @@
+{
+  "id": "bits",
+  "title": "Bit manipulation",
+  "summary": "Set, clear, test and pack bits the way embedded register code does.",
+  "doc": "docs/bits.md",
+  "order": 1
+}

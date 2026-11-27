@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.24)
 project(cxxpert LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -27,3 +27,7 @@ foreach(source IN LISTS sources)
         target_compile_options(${name} PRIVATE -Wall -Wextra -Wpedantic)
     endif()
 endforeach()
+
+# Graded problems with GoogleTest (see problems/ and cmake/problems.cmake).
+enable_testing()
+include(cmake/problems.cmake)

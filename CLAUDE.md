@@ -20,6 +20,7 @@ The AI may freely write and edit:
 
 - Everything in `docs/` (topic notes, theory, exercises, quick references).
 - Test cases: helping design test inputs, edge cases, and expected outputs, and writing test code for the user's implementations.
+- In `problems/`: `problem.md`, `problem.json`, `topic.json`, `starter.hpp` (signatures with `// TODO` bodies) and `test.cpp`. A problem's `solution.hpp` is the user's code, so rule 1 applies to it: only create it as a copy of `starter.hpp`.
 - This file and other project documentation (README, build notes).
 
 ## Project layout
@@ -27,6 +28,18 @@ The AI may freely write and edit:
 - `CMakeLists.txt`: C++20, warnings on (`-Wall -Wextra -Wpedantic`, `/W4` on MSVC). Every `.cpp` in `src/` builds into its own executable named after the file. Adding a new topic is just adding a new file.
 - `src/`: the user's exercise code, one file per topic (e.g. `tuple.cpp`, `variant.cpp`, `semaphore.cpp`). Exercises are usually split into functions named `exercise_1()`, `exercise_2_a()`, and so on.
 - `docs/`: one Markdown file per topic (e.g. `span.md`, `tuple.md`, `concepts.md`).
+- `problems/<topic>/<NN_name>/`: graded problems, checked with GoogleTest. Each one is self-contained (it doesn't include other problems) so it can later be served by a web backend:
+
+  | File | Contents |
+  |---|---|
+  | `problem.json` | `id`, `topic`, `title`, `difficulty`, `order`, `standard`, `tags`, `entry`, `reading` (doc anchors to read first) |
+  | `problem.md` | The statement: what to write, examples, hints linking to the topic doc |
+  | `starter.hpp` | What the user starts from: provided types, signatures, `// TODO` bodies returning `{}` |
+  | `solution.hpp` | The user's work. Starts as a copy of `starter.hpp` |
+  | `test.cpp` | Starts with `#include CXXPERT_SUBMISSION`, then gtest tests |
+
+  `problems/<topic>/topic.json` holds the topic's `id`, `title`, `summary`, `doc` and `order`.
+- `cmake/problems.cmake`: fetches GoogleTest and builds each problem into a target named `<topic>_<NN_name>`, registered with CTest under the prefix `<topic>/<NN_name>/`.
 
 ## Building
 
@@ -37,6 +50,28 @@ cmake --build build
 ```
 
 `compile_commands.json` is exported for clangd.
+
+Graded problems:
+
+```sh
+ctest --test-dir build -R bits/ --output-on-failure    # every bits problem
+ctest --test-dir build -R bits/02_fields/              # one problem
+```
+
+The first configure downloads GoogleTest. Options:
+
+| Option | Default | Effect |
+|---|---|---|
+| `CXXPERT_TEST_STARTER` | `OFF` | Compile tests against `starter.hpp` instead of `solution.hpp`. Use a separate build dir (`-B build-starter`) to check that new tests compile against the stubs. |
+| `CXXPERT_SANITIZE` | `ON` | Build problem tests with UBSan. Undefined behaviour aborts the test, so it fails instead of passing by luck. Because it aborts the whole binary, prefer `ctest` (one process per test) over running a problem binary directly. |
+
+## Writing problems
+
+- **The docs must contain everything needed to solve every problem.** Before adding a problem, check that each concept, library facility and pitfall it needs is explained in `docs/` (theory only, no solution). Add the missing section if not. List the sections in the topic doc's problem table ("Read first"), in `problem.md` ("**Read first:**" links) and in `problem.json` (`reading`).
+- Only test what can be checked by value. Exercises with no single answer (predict-the-output, write-ups, reading compiler warnings) stay in the topic doc under "Explore".
+- Tests must compile against `starter.hpp`, so every test fails on its own instead of breaking the build. Don't `static_assert` on results in `test.cpp`; to check something is usable at compile time, assign it to a `constexpr` variable and `EXPECT_EQ` that.
+- Take expected values from the topic doc, and add edge cases (bit 0, bit 31, empty input, maximum width).
+- Verify the tests against a reference solution written in the scratchpad, never committed, then check the starter build fails them.
 
 ## Writing topic docs
 

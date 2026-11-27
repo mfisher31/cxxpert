@@ -1,0 +1,17 @@
+{
+  "id": "bits/01_bit_ops",
+  "topic": "bits",
+  "title": "Set, clear, toggle and test a bit",
+  "difficulty": "easy",
+  "order": 1,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "constexpr"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#12-the-operators",
+    "docs/bits.md#13-the-five-idioms"
+  ]
+}

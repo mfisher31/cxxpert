@@ -1,0 +1,20 @@
+{
+  "id": "bits/07_gpio_af",
+  "topic": "bits",
+  "title": "GPIO alternate function",
+  "difficulty": "medium",
+  "order": 7,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "registers",
+    "gpio",
+    "volatile"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#13-the-five-idioms",
+    "docs/bits.md#17-volatile-and-memory-mapped-registers",
+    "docs/gpio.md#17-afr-choosing-the-peripheral"
+  ]
+}

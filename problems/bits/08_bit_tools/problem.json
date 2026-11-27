@@ -1,0 +1,17 @@
+{
+  "id": "bits/08_bit_tools",
+  "topic": "bits",
+  "title": "The <bit> header",
+  "difficulty": "easy",
+  "order": 8,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "<bit>",
+    "constexpr"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#19-bit-the-c20-bit-library"
+  ]
+}

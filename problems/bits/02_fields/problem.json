@@ -1,0 +1,18 @@
+{
+  "id": "bits/02_fields",
+  "topic": "bits",
+  "title": "Read and write a bit field",
+  "difficulty": "easy",
+  "order": 2,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "masks",
+    "registers"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#13-the-five-idioms",
+    "docs/bits.md#16-pitfall-shifts"
+  ]
+}

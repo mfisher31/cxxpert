@@ -1,0 +1,18 @@
+{
+  "id": "bits/10_byteswap",
+  "topic": "bits",
+  "title": "Byte order",
+  "difficulty": "easy",
+  "order": 10,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "endianness",
+    "<bit>"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#19-bit-the-c20-bit-library",
+    "docs/bits.md#115-byte-order"
+  ]
+}

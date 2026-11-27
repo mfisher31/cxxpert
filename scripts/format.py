@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run clang-format over all C++ sources in src/.
+"""Run clang-format over all C++ sources in src/ and problems/.
 
 Usage:
     python3 scripts/format.py           # format files in place
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src"
+DIRS = [ROOT / "src", ROOT / "problems"]
 EXTENSIONS = {".cpp", ".cc", ".cxx", ".h", ".hpp", ".hxx"}
 
 
@@ -30,7 +30,7 @@ def main() -> int:
         print(f"error: '{args.clang_format}' not found on PATH", file=sys.stderr)
         return 2
 
-    files = sorted(p for p in SRC.rglob("*") if p.suffix in EXTENSIONS)
+    files = sorted(p for d in DIRS for p in d.rglob("*") if p.suffix in EXTENSIONS)
     if not files:
         print("no source files found")
         return 0

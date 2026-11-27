@@ -1,0 +1,20 @@
+{
+  "id": "bits/04_gpio_moder",
+  "topic": "bits",
+  "title": "GPIO mode register",
+  "difficulty": "easy",
+  "order": 4,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "registers",
+    "gpio",
+    "enum class"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#13-the-five-idioms",
+    "docs/bits.md#113-enum-class-for-field-values",
+    "docs/gpio.md#13-moder-what-the-pin-is-for"
+  ]
+}

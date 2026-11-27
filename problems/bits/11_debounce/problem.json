@@ -1,0 +1,19 @@
+{
+  "id": "bits/11_debounce",
+  "topic": "bits",
+  "title": "Debounce a button",
+  "difficulty": "medium",
+  "order": 11,
+  "standard": "c++20",
+  "tags": [
+    "bits",
+    "shifts",
+    "promotion",
+    "state"
+  ],
+  "entry": "starter.hpp",
+  "reading": [
+    "docs/bits.md#15-pitfall-integral-promotion",
+    "docs/bits.md#116-shift-register-history"
+  ]
+}

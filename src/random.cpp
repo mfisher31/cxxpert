@@ -72,11 +72,18 @@ void exercise_3() {
 void exercise_4() {
 }
 
+void print_random_easy() {
+    const int out = std::random_device {}() % 100;
+    std::cout << std::format ("print_random_easy(): {}\n", out);
+}
+
 int main() {
     exercise_1_a();
     exercise_1_b();
     exercise_2();
     exercise_3();
     exercise_4();
+
+    print_random_easy();
     return 0;
 }
